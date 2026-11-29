@@ -71,9 +71,11 @@ export function HeaderActions({ posts }: { posts: SearchPost[] }) {
       const hero = document.querySelector<HTMLElement>(
         ".blog-hero, .subpage-hero, .post-hero",
       );
+      // Content cards overlap the bottom of the hero by ~32px, so turn the
+      // header solid just before the card edge reaches the header bar.
       header.classList.toggle(
         "is-solid",
-        !hero || hero.getBoundingClientRect().bottom <= header.offsetHeight,
+        !hero || hero.getBoundingClientRect().bottom <= header.offsetHeight + 36,
       );
     };
     const frame = requestAnimationFrame(updateHeader);

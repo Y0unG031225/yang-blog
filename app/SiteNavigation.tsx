@@ -57,7 +57,10 @@ function NavIcon({ name }: { name: IconName }) {
   );
 }
 
-function isActive(pathname: string, href: string) {
+function isActive(rawPathname: string, href: string) {
+  // trailingSlash: true makes routes look like "/about/", so normalize first.
+  const pathname =
+    rawPathname.length > 1 ? rawPathname.replace(/\/+$/, "") : rawPathname;
   if (href === "/") return pathname === "/";
   if (href === "/about") return pathname === "/about";
   if (href === "/categories") return pathname === "/categories";

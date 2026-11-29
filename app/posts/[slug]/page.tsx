@@ -5,7 +5,7 @@ import { ArticleReadingTools } from "../../ArticleReadingTools";
 import { MarkdownContent, getMarkdownHeadings } from "../../MarkdownContent";
 import { PostShareActions } from "../../PostShareActions";
 import { TypingTitle } from "../../TypingTitle";
-import { PageShell } from "../../components";
+import { MetaIcon, PageShell } from "../../components";
 import { getPost, posts } from "../../lib/posts";
 import { absoluteUrl } from "../../lib/urls";
 
@@ -89,9 +89,18 @@ export default async function PostDetail({
           <TypingTitle text={post.title} />
           <p>{post.description}</p>
           <div className="post-hero-meta">
-            <time dateTime={post.date}>{post.date}</time>
-            <span>{post.category}</span>
-            <span>{post.read}</span>
+            <time className="post-hero-meta-item" dateTime={post.date}>
+              <MetaIcon name="calendar" />
+              <span>{post.date}</span>
+            </time>
+            <span className="post-hero-meta-item">
+              <MetaIcon name="folder" />
+              <span>{post.category}</span>
+            </span>
+            <span className="post-hero-meta-item">
+              <MetaIcon name="clock" />
+              <span>{post.read}</span>
+            </span>
           </div>
         </div>
       </header>
@@ -112,11 +121,19 @@ export default async function PostDetail({
               <MarkdownContent markdown={post.content} />
             </article>
             <div className="post-taxonomy">
-              <Link href={`/categories?category=${post.categoryKey}`}>
-                {post.category}
+              <Link
+                className="post-taxonomy-category"
+                href={`/categories?category=${post.categoryKey}`}
+              >
+                <MetaIcon name="folder" />
+                <span>{post.category}</span>
               </Link>
               {post.tags.map((tag) => (
-                <Link key={tag} href={`/tags?tag=${encodeURIComponent(tag)}`}>
+                <Link
+                  key={tag}
+                  className="post-tag-pill"
+                  href={`/tags?tag=${encodeURIComponent(tag)}`}
+                >
                   #{tag}
                 </Link>
               ))}

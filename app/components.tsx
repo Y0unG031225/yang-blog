@@ -86,36 +86,4 @@ export function SectionHeading({
   );
 }
 
-export function PostCard({
-  post,
-}: {
-  post: {
-    slug: string;
-    title: string;
-    description: string;
-    date: string;
-    category: string;
-    categoryKey: string;
-    tags: string[];
-    read: string;
-  };
-}) {
-  return (
-    <article className="post-card">
-      <h2>
-        <Link href={`/posts/${post.slug}`} scroll={false}>
-          {post.title}
-        </Link>
-      </h2>
-      <p>{post.description}</p>
-      <div className="post-meta">
-        <span>◷ {post.date}</span>
-        <Link href={`/categories?category=${post.categoryKey}`}>
-          ▣ {post.category}
-        </Link>
-        <span>{post.tags.map((tag) => `#${tag}`).join(" ")}</span>
-        <span>{post.read}</span>
-      </div>
-    </article>
-  );
-}
+export { MetaIcon, PostCard } from "./PostCardItem";

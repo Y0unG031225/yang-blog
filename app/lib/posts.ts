@@ -11,6 +11,7 @@ export type BlogPost = {
   tags: string[];
   tone: string;
   read: string;
+  cover?: string;
   socialImage?: string;
   draft: boolean;
   content: string;
@@ -81,6 +82,7 @@ function toPost(file: string, raw: string): BlogPost {
     tags: Array.isArray(data.tags) ? data.tags : [],
     tone: typeof data.tone === "string" ? data.tone : "blue",
     read: typeof data.read === "string" ? data.read : estimateReadTime(content),
+    cover: typeof data.cover === "string" && data.cover ? data.cover : undefined,
     socialImage: typeof data.socialImage === "string" ? data.socialImage : undefined,
     draft: data.draft === true,
     content,
@@ -107,6 +109,7 @@ export function getPostSummaries(): BlogPostSummary[] {
     tags: post.tags,
     tone: post.tone,
     read: post.read,
+    cover: post.cover,
     socialImage: post.socialImage,
     draft: post.draft,
   }));

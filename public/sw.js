@@ -1,7 +1,7 @@
-const CACHE = "yang-blog-v3-core";
-const RUNTIME = "yang-blog-v3-runtime";
+const CACHE = "yang-blog-v4-core";
+const RUNTIME = "yang-blog-v4-runtime";
 const BASE = new URL(self.registration.scope).pathname.replace(/\/$/, "");
-const CORE = ["/", "/archives/", "/categories/", "/tags/", "/favicon.svg", "/city-hero-optimized.webp"].map(path => `${BASE}${path}`);
+const CORE = ["/", "/archives/", "/categories/", "/tags/", "/favicon.svg", "/fluid-default.jpg"].map(path => `${BASE}${path}`);
 
 async function trimRuntimeCache(limit = 80) {
   const cache = await caches.open(RUNTIME);
