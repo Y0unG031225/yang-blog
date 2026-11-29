@@ -6,8 +6,8 @@ import { MarkdownContent, getMarkdownHeadings } from "../../MarkdownContent";
 import { PostShareActions } from "../../PostShareActions";
 import { TypingTitle } from "../../TypingTitle";
 import { MetaIcon, PageShell } from "../../components";
-import { getPost, posts } from "../../lib/posts";
-import { absoluteUrl } from "../../lib/urls";
+import { getPost, getPostBanner, posts } from "../../lib/posts";
+import { absoluteUrl, publicPath } from "../../lib/urls";
 
 export async function generateStaticParams() {
   return posts.map((post) => ({ slug: post.slug }));
@@ -75,12 +75,14 @@ export default async function PostDetail({
 
   return (
     <PageShell>
-      <header
-        className="post-hero"
-        style={{
-          backgroundImage: `url('${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/fluid-default.jpg')`,
-        }}
-      >
+      <header className="post-hero">
+        <div
+          className="hero-bg"
+          style={{
+            backgroundImage: `url('${publicPath(getPostBanner(post))}')`,
+          }}
+          aria-hidden="true"
+        />
         <div className="post-hero-overlay" />
         <div className="post-hero-content">
           <Link className="post-back-link" href="/archives" scroll={false}>

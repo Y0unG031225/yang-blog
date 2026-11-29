@@ -35,6 +35,7 @@ for (const filename of fs.readdirSync(postsDirectory).filter(file => file.endsWi
   if (published && !data.socialImage) errors.push(`${filename}: 已发布文章缺少 socialImage`);
   if (published && data.socialImage && !publicFileExists(data.socialImage)) errors.push(`${filename}: 分享图不存在 ${data.socialImage}`);
   if (data.cover && !publicFileExists(data.cover)) errors.push(`${filename}: 封面图不存在 ${data.cover}`);
+  if (data.banner && !publicFileExists(data.banner)) errors.push(`${filename}: 头图不存在 ${data.banner}`);
 
   for (const match of raw.matchAll(/!?\[[^\]]*\]\((\/[^)]+)\)/g)) {
     if (!publicFileExists(match[1])) errors.push(`${filename}: 本地资源不存在 ${match[1]}`);

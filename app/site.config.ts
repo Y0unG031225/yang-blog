@@ -31,6 +31,10 @@ export const siteConfig = {
   // 头像放入 public 文件夹后填写，例如 "/avatar.jpg"；留空则不显示
   avatar: "/touxiang.png",
 
+  // 默认头图与按分类头图（key 对应文章 categoryKey，例如 "paper-reading": "/banners/paper.webp"）
+  defaultBanner: "/fluid-default.jpg",
+  categoryBanners: {} as Readonly<Record<string, string>>,
+
   // 联系方式留空时不会显示
   contact: {
     email: "2130228174@qq.com",

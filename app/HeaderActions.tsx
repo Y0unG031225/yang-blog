@@ -71,11 +71,13 @@ export function HeaderActions({ posts }: { posts: SearchPost[] }) {
       const hero = document.querySelector<HTMLElement>(
         ".blog-hero, .subpage-hero, .post-hero",
       );
-      // Content cards overlap the bottom of the hero by ~32px, so turn the
-      // header solid just before the card edge reaches the header bar.
+      // Keep header transparent at top of hero, and switch to frosted solid
+      // slate as soon as scrolling starts so hero titles never collide with nav.
       header.classList.toggle(
         "is-solid",
-        !hero || hero.getBoundingClientRect().bottom <= header.offsetHeight + 36,
+        !hero ||
+          window.scrollY > 24 ||
+          hero.getBoundingClientRect().bottom <= header.offsetHeight + 36,
       );
     };
     const frame = requestAnimationFrame(updateHeader);

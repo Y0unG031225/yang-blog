@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { siteConfig } from "../site.config";
 
 export type BlogPost = {
   slug: string;
@@ -12,6 +13,7 @@ export type BlogPost = {
   tone: string;
   read: string;
   cover?: string;
+  banner?: string;
   socialImage?: string;
   draft: boolean;
   content: string;
@@ -83,6 +85,7 @@ function toPost(file: string, raw: string): BlogPost {
     tone: typeof data.tone === "string" ? data.tone : "blue",
     read: typeof data.read === "string" ? data.read : estimateReadTime(content),
     cover: typeof data.cover === "string" && data.cover ? data.cover : undefined,
+    banner: typeof data.banner === "string" && data.banner ? data.banner : undefined,
     socialImage: typeof data.socialImage === "string" ? data.socialImage : undefined,
     draft: data.draft === true,
     content,
@@ -110,9 +113,14 @@ export function getPostSummaries(): BlogPostSummary[] {
     tone: post.tone,
     read: post.read,
     cover: post.cover,
+    banner: post.banner,
     socialImage: post.socialImage,
     draft: post.draft,
   }));
+}
+
+export function getPostBanner(post: Pick<BlogPost, "banner" | "categoryKey">) {
+  return post.banner ?? siteConfig.categoryBanners[post.categoryKey] ?? siteConfig.defaultBanner;
 }
 
 export function getCategories() {

@@ -1,6 +1,7 @@
 import { PageShell, PostCard } from "./components";
 import { HomeFeedMotion } from "./HomeFeedMotion";
 import { posts } from "./lib/posts";
+import { publicPath } from "./lib/urls";
 import { ScrollToArticles } from "./ScrollToArticles";
 import { siteConfig } from "./site.config";
 import { TypingTitle } from "./TypingTitle";
@@ -12,7 +13,7 @@ export default function Home() {
         <section
           className="blog-hero"
           style={{
-            backgroundImage: `url('${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/fluid-default.jpg')`,
+            backgroundImage: `url('${publicPath(siteConfig.defaultBanner)}')`,
           }}
         >
           <div className="hero-overlay" />
