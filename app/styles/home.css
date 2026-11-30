@@ -1,50 +1,164 @@
-/* home styles */
-
-.hero-title > p {
-  margin: 18px 0 0;
-  color: #d2dde4;
-  font-size: clamp(0.85rem, 1.5vw, 1rem);
-  letter-spacing: 0.12em;
-  text-shadow: 0 2px 12px #000;
-}
+/* Hero banners, home feed container, post cards, and metadata pills */
 
 .blog-hero {
-  height: 100svh;
-  min-height: 620px;
   position: relative;
   display: grid;
-  place-items: center;
+  height: 100svh;
+  min-height: 100vh;
   overflow: hidden;
+  place-items: center;
+  background-position: center center;
+  background-size: cover;
+  background-attachment: fixed;
 }
 
-.hero-overlay {
+.subpage-hero {
+  position: relative;
+  display: grid;
+  height: 60vh;
+  min-height: 360px;
+  overflow: hidden;
+  place-items: center;
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.post-hero {
+  position: relative;
+  display: grid;
+  height: 70vh;
+  min-height: 480px;
+  overflow: hidden;
+  place-items: center;
+  background-position: center center;
+  background-size: cover;
+}
+
+.hero-bg {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(180deg, rgba(10, 29, 45, 0.54), rgba(8, 19, 30, 0.72)),
-    linear-gradient(90deg, rgba(30, 57, 78, 0.2), rgba(10, 26, 40, 0.36));
-  box-shadow: inset 0 -90px 100px -80px #070e18;
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transform: scale(1);
+  animation: hero-settle 8s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@keyframes hero-settle {
+  from {
+    transform: scale(1.045);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.hero-overlay,
+.subpage-hero-overlay,
+.post-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(8 18 30 / 46%) 0%,
+    rgb(10 20 32 / 24%) 36%,
+    rgb(10 20 32 / 34%) 78%,
+    color-mix(in srgb, var(--bg) 42%, rgb(8 16 26 / 56%)) 100%
+  );
+}
+
+html[data-theme="dark"] .hero-overlay,
+html[data-theme="dark"] .subpage-hero-overlay,
+html[data-theme="dark"] .post-hero-overlay {
+  background: linear-gradient(
+    180deg,
+    rgb(7 13 22 / 60%) 0%,
+    rgb(10 18 30 / 42%) 42%,
+    rgb(14 20 31 / 66%) 82%,
+    var(--bg) 100%
+  );
 }
 
 .hero-title {
   position: relative;
   z-index: 1;
-  text-align: center;
-  padding: 20px;
-  max-width: 1500px;
   width: calc(100% - 48px);
-  text-shadow: 0 3px 18px #000b;
+  max-width: 1500px;
+  padding: 20px;
+  text-align: center;
+  text-shadow: 0 3px 18px rgb(0 0 0 / 72%);
   animation: hero-rise 0.8s ease-out both;
 }
 
 .hero-title h1 {
-  min-height: 2.44em;
-  font-size: clamp(2rem, 3.15vw, 3.75rem);
-  line-height: 1.22;
   margin: 0;
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: 0.01em;
+}
+
+.hero-title > p {
+  margin: 18px 0 0;
+  color: rgb(255 255 255 / 88%);
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  text-shadow: 0 2px 12px #000;
+}
+
+.subpage-hero-title {
+  position: relative;
+  z-index: 1;
+  width: calc(100% - 40px);
+  text-align: center;
+  text-shadow: 0 3px 18px rgb(0 0 0 / 75%);
+}
+
+.subpage-hero-title h1 {
+  margin: 0;
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
+
+.typing-cursor {
+  display: inline-block;
+  margin-left: 0.06em;
+  vertical-align: baseline;
   color: #f2f4f6;
-  font-weight: 720;
-  letter-spacing: 0.005em;
+  font: inherit;
+  line-height: 1;
+  text-shadow: 0 0 12px #a9d5ef;
+  animation: cursor-blink 0.78s steps(1) infinite;
+}
+
+.scroll-cue {
+  position: absolute;
+  bottom: 28px;
+  z-index: 2;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  background: none;
+  opacity: 0.84;
+  cursor: pointer;
+  animation: float 2s ease-in-out infinite;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s;
+}
+
+.scroll-cue.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .scroll-cue span {
@@ -53,7 +167,7 @@
   border-right: 4px solid #fff;
   border-bottom: 4px solid #fff;
   transform: rotate(45deg);
-  filter: drop-shadow(0 3px 5px #0008);
+  filter: drop-shadow(0 3px 5px rgb(0 0 0 / 53%));
 }
 
 @keyframes hero-rise {
@@ -79,13 +193,34 @@
   }
 }
 
+/* Home feed & reusable post cards */
+
+.home-feed {
+  --home-feed-lift: 0px;
+
+  position: relative;
+  z-index: 3;
+  width: min(1140px, calc(100% - 30px));
+  margin: 0 auto 40px;
+  padding: 2.25rem 9%;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--panel);
+  box-shadow: var(--fluid-shadow);
+  transform: translateY(calc(-1 * var(--home-feed-lift)));
+  will-change: transform;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
 .section-heading {
   display: flex;
   align-items: end;
   justify-content: space-between;
+  margin-bottom: 10px;
   padding-bottom: 22px;
   border-bottom: 1px solid var(--line);
-  margin-bottom: 10px;
 }
 
 .section-heading h2 {
@@ -102,127 +237,183 @@
   display: grid;
 }
 
+.meta-svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .post-card {
   position: relative;
-  padding: 32px 0;
+  margin: 0 -1.35rem;
+  padding: 1.55rem 1.35rem;
+  border: 0;
   border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  transition:
+    background-color 0.22s ease,
+    transform 0.22s ease;
 }
 
 .post-card:last-child {
+  margin-bottom: 0;
   border-bottom: 0;
 }
 
-.post-card h3 {
-  font-size: 1.52rem;
-  line-height: 1.35;
-  margin: 0 0 12px;
-  color: #e3e7eb;
-}
-
-.post-card h3 a:after {
+.post-card::before {
   content: "";
   position: absolute;
-  inset: 0;
+  top: 1.2rem;
+  bottom: 1.2rem;
+  left: 0;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--accent);
+  opacity: 0;
+  transform: scaleY(0.4);
+  transition:
+    opacity 0.22s ease,
+    transform 0.22s ease;
 }
 
-.post-card h3 a:hover {
-  color: #fff;
+.post-card:hover {
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--accent) 5%, transparent);
+  transform: translateY(-1px);
+}
+
+html[data-theme="dark"] .post-card:hover {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.post-card:hover::before {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+.post-card.has-cover {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  align-items: center;
+  gap: 1.6rem;
+}
+
+.post-card-cover {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 0.45rem;
+  background: var(--panel-2);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 10%);
+}
+
+.post-card-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.post-card:hover .post-card-cover img {
+  transform: scale(1.04);
+}
+
+.post-card-body {
+  min-width: 0;
+}
+
+.post-card h2 {
+  margin: 0 0 0.45rem;
+  color: var(--text);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.post-card h2 a {
+  transition: color 0.18s ease;
+}
+
+.post-card h2 a:hover {
+  color: var(--link);
 }
 
 .post-card p {
-  margin: 0 0 15px;
+  display: -webkit-box;
+  max-height: calc(1.7rem * 3);
+  margin: 0.45rem 0 0.85rem;
+  overflow: hidden;
   color: var(--muted);
   font-size: 0.96rem;
+  line-height: 1.7rem;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
 }
 
 .post-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 18px;
-  color: #8e9aa7;
-  font-size: 0.78rem;
+  align-items: center;
+  gap: 8px 16px;
+  color: var(--muted);
+  font-size: 0.82rem;
 }
 
-.post-meta span:nth-child(2),
-.post-meta span:nth-child(3) {
-  color: #9db0be;
+.post-meta-item,
+.post-hero-meta-item,
+.post-taxonomy-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
 }
 
-.home-feed {
-  width: min(1120px, calc(100% - 36px));
+.post-meta a {
   position: relative;
-  z-index: 4;
-  background: var(--panel);
-  border: 1px solid #ffffff0d;
-  border-radius: 9px;
-  padding: 42px 90px 54px;
-  box-shadow: 0 22px 70px #0008;
-  margin: 32px auto 100px;
-}
-
-.scroll-cue {
-  position: absolute;
   z-index: 2;
-  bottom: 28px;
-  width: 48px;
-  height: 48px;
-  display: grid;
-  place-items: center;
-  opacity: 0.84;
-  animation: float 2s ease-in-out infinite;
-  background: none;
-  border: 0;
-  padding: 0;
-  cursor: pointer;
+  color: var(--link);
+}
+
+.post-meta-category:hover,
+.post-taxonomy-category:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.post-meta-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+}
+
+.post-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 11%, var(--panel));
+  color: var(--link);
+  font-size: 0.76rem;
+  line-height: 1.5;
   transition:
-    opacity 0.3s ease,
-    visibility 0.3s;
+    background-color 0.18s ease,
+    color 0.18s ease;
 }
 
-.scroll-cue.is-hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
+html[data-theme="dark"] .post-tag-pill {
+  background: color-mix(in srgb, var(--accent) 15%, var(--panel));
+  color: #7cc4ef;
 }
 
-html[data-theme="light"] .home-feed {
-  box-shadow: 0 18px 55px #455f7130;
-}
-
-html[data-theme="light"] .post-card h3 {
-  color: #1a1a1a;
-}
-
-html[data-theme="light"] .post-card h3 a:hover {
-  color: #175199;
-}
-
-html[data-theme="light"] .post-card p {
-  color: #646b73;
-}
-
-html[data-theme="light"] .post-meta {
-  color: #76838e;
-}
-
-html[data-theme="light"] .post-meta span:nth-child(2),
-html[data-theme="light"] .post-meta span:nth-child(3) {
-  color: #667784;
-}
-
-.typing-cursor {
-  display: inline-block;
-  width: auto;
-  height: auto;
-  margin-left: 0.06em;
-  vertical-align: baseline;
-  background: none;
-  color: #f2f4f6;
-  font: inherit;
-  font-style: normal;
-  font-weight: inherit;
-  line-height: 1;
-  text-shadow: 0 0 12px #a9d5ef;
-  box-shadow: none;
-  animation: cursor-blink 0.78s steps(1) infinite;
+.post-tag-pill:hover,
+html[data-theme="dark"] .post-tag-pill:hover {
+  background: var(--accent);
+  color: #fff;
 }
