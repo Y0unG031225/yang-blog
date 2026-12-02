@@ -722,6 +722,12 @@ html[data-theme="dark"] .back-to-top:hover {
   font-size: 0.76rem;
 }
 
+.license-box a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .post-engagement {
   display: flex;
   align-items: center;

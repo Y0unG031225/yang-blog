@@ -15,6 +15,8 @@ export type BlogPost = {
   cover?: string;
   banner?: string;
   socialImage?: string;
+  sourceName?: string;
+  sourceUrl?: string;
   draft: boolean;
   content: string;
 };
@@ -87,6 +89,10 @@ function toPost(file: string, raw: string): BlogPost {
     cover: typeof data.cover === "string" && data.cover ? data.cover : undefined,
     banner: typeof data.banner === "string" && data.banner ? data.banner : undefined,
     socialImage: typeof data.socialImage === "string" ? data.socialImage : undefined,
+    sourceName: typeof data.sourceName === "string" ? data.sourceName : undefined,
+    sourceUrl: typeof data.sourceUrl === "string" && /^https?:\/\//i.test(data.sourceUrl)
+      ? data.sourceUrl
+      : undefined,
     draft: data.draft === true,
     content,
   };

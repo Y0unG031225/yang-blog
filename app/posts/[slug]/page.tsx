@@ -69,7 +69,10 @@ export default async function PostDetail({
     datePublished: post.date,
     inLanguage: "zh-CN",
     mainEntityOfPage: absoluteUrl(`/posts/${post.slug}/`),
-    author: { "@type": "Person", name: "Yang" },
+    author: post.sourceName
+      ? { "@type": "Organization", name: post.sourceName }
+      : { "@type": "Person", name: "Yang" },
+    ...(post.sourceUrl ? { isBasedOn: post.sourceUrl } : {}),
     ...(post.socialImage ? { image: absoluteUrl(post.socialImage) } : {}),
   };
 
@@ -142,9 +145,15 @@ export default async function PostDetail({
             </div>
             <aside className="license-box">
               <strong>{post.title}</strong>
-              <span>
-                © {new Date(post.date).getFullYear()} Yang · CC BY-NC-SA 4.0
-              </span>
+              {post.sourceUrl && post.sourceName ? (
+                <span>
+                  内容来源 · <a href={post.sourceUrl}>{post.sourceName}原文</a>
+                </span>
+              ) : (
+                <span>
+                  © {new Date(post.date).getFullYear()} Yang · CC BY-NC-SA 4.0
+                </span>
+              )}
             </aside>
             <PostShareActions
               title={post.title}
